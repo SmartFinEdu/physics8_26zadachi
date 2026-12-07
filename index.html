@@ -16,7 +16,10 @@
                 displayMath: [['$$', '$$'], ['\\[', '\\]']],
                 processEscapes: true
             },
-            svg: { fontCache: 'global' }
+            svg: {
+                fontCache: 'global',
+                linebreaks: { automatic: true, width: 'container' }
+            }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -28,6 +31,18 @@
             color: #0f172a;
         }
         .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Гарантуємо коректне перенесення довгих математичних виразів і відсутність виходу за межі блоків */
+        mjx-container {
+            max-width: 100% !important;
+            white-space: normal !important;
+            overflow-wrap: break-word;
+            vertical-align: middle;
+        }
+        mjx-container svg {
+            max-width: 100% !important;
+            height: auto !important;
+        }
 
         .physics-board {
             background: #ffffff;
@@ -577,16 +592,16 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-7 space-y-3">
+                        <div class="lg:col-span-7 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black">Розв’язання:</p>
                             <p>1) Плавлення льоду за $0\ ^\circ\text{C}$:</p>
-                            <p class="pl-4">$Q_1 = \lambda m_{\text{л}} = 332\,000 \cdot 0,2 = 66\,400\ \text{Дж} = 66,4\ \text{кДж}$.</p>
+                            <p class="pl-4">$Q_1 = \lambda m_{\text{л}} = 332\,000 \cdot 0,2 =$ $= 66\,400\ \text{Дж} = 66,4\ \text{кДж}$.</p>
                             <p>2) Нагрівання всієї води ($m = m_{\text{в}} + m_{\text{л}} = 0,8 + 0,2 = 1\ \text{кг}$) від $0\ ^\circ\text{C}$ до $100\ ^\circ\text{C}$:</p>
-                            <p class="pl-4">$Q_2 = c m (t_2 - t_1) = 4200 \cdot 1 \cdot 100 = 420\,000\ \text{Дж} = 420\ \text{кДж}$.</p>
+                            <p class="pl-4">$Q_2 = c m (t_2 - t_1) = 4200 \cdot 1 \cdot 100 =$ $= 420\,000\ \text{Дж} = 420\ \text{кДж}$.</p>
                             <p>3) Перетворення $1\ \text{кг}$ води на пару за $100\ ^\circ\text{C}$:</p>
-                            <p class="pl-4">$Q_3 = L m = 2\,300\,000 \cdot 1 = 2\,300\,000\ \text{Дж} = 2300\ \text{кДж}$.</p>
+                            <p class="pl-4">$Q_3 = L m = 2\,300\,000 \cdot 1 =$ $= 2\,300\,000\ \text{Дж} = 2300\ \text{кДж}$.</p>
                             <p>4) Загальна кількість теплоти:</p>
-                            <p class="pl-4">$Q = Q_1 + Q_2 + Q_3 = 66,4 + 420 + 2300 = 2786,4\ \text{кДж} \approx 2,79\ \text{МДж}$.</p>
+                            <p class="pl-4">$Q = Q_1 + Q_2 + Q_3 = 66,4 + 420 + 2300 =$ $= 2786,4\ \text{кДж} \approx 2,79\ \text{МДж}$.</p>
                             <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-4 text-emerald-900 font-black">
                                 Відповідь: $Q \approx 2,79\ \text{МДж}$ ($2786,4\ \text{кДж}$).
                             </div>
@@ -615,7 +630,7 @@
 
                 <div id="sol-62" class="hidden bg-white border-2 border-sky-400 rounded-2xl p-6 md:p-8 text-2xl font-bold shadow-md">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-3">
+                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black border-b border-slate-300 pb-1">Дано:</p>
                             <p>$m_{\text{м}} = 400\ \text{г} = 0,4\ \text{кг}$</p>
                             <p>$m_{\text{в}} = 500\ \text{г} = 0,5\ \text{кг}$</p>
@@ -629,16 +644,16 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-7 space-y-3">
+                        <div class="lg:col-span-7 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black">Розв’язання:</p>
                             <p>Оскільки у посудині залишився лід, кінцева температура суміші дорівнює $t = 0\ ^\circ\text{C}$.</p>
                             <p>1) Кількість теплоти, яку віддали вода та мідна посудина, охолоджуючись від $60\ ^\circ\text{C}$ до $0\ ^\circ\text{C}$:</p>
-                            <p class="pl-4">$Q_{\text{відд}} = (c_{\text{в}} m_{\text{в}} + c_{\text{м}} m_{\text{м}})(t_1 - 0) = (4200 \cdot 0,5 + 400 \cdot 0,4) \cdot 60 = 2260 \cdot 60 = 135\,600\ \text{Дж}$.</p>
+                            <p class="pl-4">$Q_{\text{відд}} = (c_{\text{в}} m_{\text{в}} + c_{\text{м}} m_{\text{м}})(t_1 - 0) =$ $= (4200 \cdot 0,5 + 400 \cdot 0,4) \cdot 60 =$ $= 2260 \cdot 60 = 135\,600\ \text{Дж}$.</p>
                             <p>2) Ця теплота пішла на нагрівання всього льоду $m_{\text{л}}$ від $-10\ ^\circ\text{C}$ до $0\ ^\circ\text{C}$ та плавлення частини льоду масою $(m_{\text{л}} - m_{\text{зал}})$:</p>
-                            <p class="pl-4">$Q_{\text{од}} = c_{\text{л}} m_{\text{л}} (0 - t_2) + \lambda (m_{\text{л}} - m_{\text{зал}})$</p>
-                            <p class="pl-4">$135\,600 = 2100 \cdot 10 \cdot m_{\text{л}} + 332\,000 \cdot (m_{\text{л}} - 0,075)$</p>
-                            <p class="pl-4">$135\,600 = 21\,000 m_{\text{л}} + 332\,000 m_{\text{л}} - 24\,900$</p>
-                            <p class="pl-4">$353\,000 m_{\text{л}} = 160\,500 \implies m_{\text{л}} = \frac{160\,500}{353\,000} \approx 0,455\text{–}0,459\ \text{кг} \approx 455\text{–}459\ \text{г}$.</p>
+                            <p class="pl-4">$Q_{\text{од}} = c_{\text{л}} m_{\text{л}} (0 - t_2) +$ $+ \lambda (m_{\text{л}} - m_{\text{зал}})$</p>
+                            <p class="pl-4">$135\,600 = 2100 \cdot 10 \cdot m_{\text{л}} +$ $+ 332\,000 \cdot (m_{\text{л}} - 0,075)$</p>
+                            <p class="pl-4">$135\,600 = 21\,000 m_{\text{л}} +$ $+ 332\,000 m_{\text{л}} - 24\,900$</p>
+                            <p class="pl-4">$353\,000 m_{\text{л}} = 160\,500 \implies$ $m_{\text{л}} = \frac{160\,500}{353\,000} \approx$ $\approx 0,455\text{–}0,459\ \text{кг} \approx 455\text{–}459\ \text{г}$.</p>
                             <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-4 text-emerald-900 font-black">
                                 Відповідь: $m_{\text{л}} \approx 455\ \text{г}$ (при $\lambda = 332\ \frac{\text{кДж}}{\text{кг}}$) або $459\ \text{г}$ (при $\lambda = 330\ \frac{\text{кДж}}{\text{кг}}$).
                             </div>
@@ -667,7 +682,7 @@
 
                 <div id="sol-63" class="hidden bg-white border-2 border-sky-400 rounded-2xl p-6 md:p-8 text-2xl font-bold shadow-md">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-3">
+                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black border-b border-slate-300 pb-1">Дано:</p>
                             <p>$t_1 = 100\ ^\circ\text{C}$</p>
                             <p>$m_{\text{к}} = 100\ \text{г} = 0,1\ \text{кг}$</p>
@@ -682,16 +697,16 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-7 space-y-3">
+                        <div class="lg:col-span-7 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black">Розв’язання:</p>
                             <p>Мінімальна маса пари потрібна тоді, коли після танення всього снігу температура суміші становитиме $t = 0\ ^\circ\text{C}$.</p>
                             <p>1) Теплота, одержана калориметром та снігом:</p>
-                            <p class="pl-4">$Q_{\text{од}} = c_{\text{лат}} m_{\text{к}}(0 - t_2) + c_{\text{л}} m_{\text{с}}(0 - t_2) + \lambda m_{\text{с}}$</p>
-                            <p class="pl-4">$Q_{\text{од}} = 400 \cdot 0,1 \cdot 20 + 2100 \cdot 0,15 \cdot 20 + 332\,000 \cdot 0,15 = 800 + 6300 + 49\,800 = 56\,900\ \text{Дж}$.</p>
+                            <p class="pl-4">$Q_{\text{од}} = c_{\text{лат}} m_{\text{к}}(0 - t_2) +$ $+ c_{\text{л}} m_{\text{с}}(0 - t_2) + \lambda m_{\text{с}}$</p>
+                            <p class="pl-4">$Q_{\text{од}} = 400 \cdot 0,1 \cdot 20 + 2100 \cdot 0,15 \cdot 20 +$ $+ 332\,000 \cdot 0,15 = 800 + 6300 + 49\,800 =$ $= 56\,900\ \text{Дж}$.</p>
                             <p>2) Теплота, яку віддає пара під час конденсації та охолодження утвореної води від $100\ ^\circ\text{C}$ до $0\ ^\circ\text{C}$:</p>
-                            <p class="pl-4">$Q_{\text{відд}} = L m_{\text{пари}} + c_{\text{в}} m_{\text{пари}} (100 - 0) = m_{\text{пари}} (2\,300\,000 + 420\,000) = 2\,720\,000\, m_{\text{пари}}$.</p>
+                            <p class="pl-4">$Q_{\text{відд}} = L m_{\text{пари}} + c_{\text{в}} m_{\text{пари}} (100 - 0) =$ $= m_{\text{пари}} (2\,300\,000 + 420\,000) =$ $= 2\,720\,000\, m_{\text{пари}}$.</p>
                             <p>3) Із рівняння $Q_{\text{відд}} = Q_{\text{од}}$:</p>
-                            <p class="pl-4">$m_{\text{пари}} = \frac{56\,900}{2\,720\,000} \approx 0,0209\text{–}0,0213\ \text{кг} \approx 21\ \text{г}$.</p>
+                            <p class="pl-4">$m_{\text{пари}} = \frac{56\,900}{2\,720\,000} \approx$ $\approx 0,0209\text{–}0,0213\ \text{кг} \approx 21\ \text{г}$.</p>
                             <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-4 text-emerald-900 font-black">
                                 Відповідь: $m_{\text{пари}} \approx 21\ \text{г}$ ($20,9\text{–}21,3\ \text{г}$).
                             </div>
@@ -720,7 +735,7 @@
 
                 <div id="sol-64" class="hidden bg-white border-2 border-sky-400 rounded-2xl p-6 md:p-8 text-2xl font-bold shadow-md">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-3">
+                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black border-b border-slate-300 pb-1">Дано:</p>
                             <p>$t_1 = 27\ ^\circ\text{C}$</p>
                             <p>$t_{\text{пл}} = 327\ ^\circ\text{C}$ (для свинцю)</p>
@@ -734,13 +749,13 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-7 space-y-3">
+                        <div class="lg:col-span-7 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black">Розв’язання:</p>
                             <p>1) Внутрішня енергія кулі збільшується на величину $Q$, яка йде на нагрівання всієї кулі до $327\ ^\circ\text{C}$ та плавлення її половини ($0,5 m$):</p>
-                            <p class="pl-4">$Q = c_{\text{св}} m (t_{\text{пл}} - t_1) + \lambda_{\text{св}} \cdot 0,5 m = m \big(c_{\text{св}}(t_{\text{пл}} - t_1) + 0,5 \lambda_{\text{св}}\big)$.</p>
+                            <p class="pl-4">$Q = c_{\text{св}} m (t_{\text{пл}} - t_1) + \lambda_{\text{св}} \cdot 0,5 m =$ $= m \big(c_{\text{св}}(t_{\text{пл}} - t_1) + 0,5 \lambda_{\text{св}}\big)$.</p>
                             <p>2) За умовою $Q = \eta E_{\text{мех}} = \eta m g h$. Прирівняємо праві частини та скоротимо масу $m$:</p>
                             <p class="pl-4">$\eta g h = c_{\text{св}}(t_{\text{пл}} - t_1) + 0,5 \lambda_{\text{св}}$</p>
-                            <p class="pl-4">$h = \frac{140 \cdot (327 - 27) + 0,5 \cdot 25\,000}{0,8 \cdot 10} = \frac{42\,000 + 12\,500}{8} = \frac{54\,500}{8} = 6812,5\ \text{м} \approx 6,8\ \text{км}$.</p>
+                            <p class="pl-4">$h = \frac{140 \cdot (327 - 27) + 0,5 \cdot 25\,000}{0,8 \cdot 10} =$ $= \frac{42\,000 + 12\,500}{8} = \frac{54\,500}{8} =$ $= 6812,5\ \text{м} \approx 6,8\ \text{км}$.</p>
                             <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-4 text-emerald-900 font-black">
                                 Відповідь: $h = 6812,5\ \text{м} \approx 6,8\ \text{км}$.
                             </div>
@@ -769,9 +784,9 @@
 
                 <div id="sol-65" class="hidden bg-white border-2 border-sky-400 rounded-2xl p-6 md:p-8 text-2xl font-bold shadow-md">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-3">
+                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black border-b border-slate-300 pb-1">Дано:</p>
-                            <p>$E_0 = 5,56\ \text{кВт}\cdot\text{год} = 5,56 \cdot 3,6 \cdot 10^6\ \text{Дж} \approx 2 \cdot 10^7\ \text{Дж}$</p>
+                            <p>$E_0 = 5,56\ \text{кВт}\cdot\text{год} =$ $= 5,56 \cdot 3,6 \cdot 10^6\ \text{Дж} \approx 2 \cdot 10^7\ \text{Дж}$</p>
                             <p>$N = 31\ \text{доба}$ (у липні $31$ день)</p>
                             <p>$S = 350\ \text{км}^2 = 350 \cdot 10^6\ \text{м}^2$</p>
                             <p>$\eta = 60\% = 0,6$</p>
@@ -782,14 +797,14 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-7 space-y-3">
+                        <div class="lg:col-span-7 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black">Розв’язання:</p>
                             <p>1) Повна сонячна енергія, що падає на площу Харкова за $31$ день липня:</p>
-                            <p class="pl-4">$E_{\text{пов}} = E_0 \cdot S \cdot N = (5,56 \cdot 3,6 \cdot 10^6) \cdot (350 \cdot 10^6) \cdot 31 \approx 2,172 \cdot 10^{17}\ \text{Дж}$.</p>
+                            <p class="pl-4">$E_{\text{пов}} = E_0 \cdot S \cdot N =$ $= (5,56 \cdot 3,6 \cdot 10^6) \cdot (350 \cdot 10^6) \cdot 31 \approx$ $\approx 2,172 \cdot 10^{17}\ \text{Дж}$.</p>
                             <p>2) Корисна теплота, що витрачається на нагрівання та випаровування води:</p>
-                            <p class="pl-4">$Q_{\text{кор}} = \eta \cdot E_{\text{пов}} = 0,6 \cdot 2,172 \cdot 10^{17} \approx 1,303 \cdot 10^{17}\ \text{Дж}$.</p>
+                            <p class="pl-4">$Q_{\text{кор}} = \eta \cdot E_{\text{пов}} =$ $= 0,6 \cdot 2,172 \cdot 10^{17} \approx 1,303 \cdot 10^{17}\ \text{Дж}$.</p>
                             <p>3) Оскільки $Q_{\text{кор}} = m \big(c(t_2 - t_1) + L\big)$, знайдемо масу води:</p>
-                            <p class="pl-4">$m = \frac{1,303 \cdot 10^{17}}{4200 \cdot 80 + 2,3 \cdot 10^6} = \frac{1,303 \cdot 10^{17}}{2,636 \cdot 10^6} \approx 4,94 \cdot 10^{10}\ \text{кг} = 49,4\ \text{млн т}$.</p>
+                            <p class="pl-4">$m = \frac{1,303 \cdot 10^{17}}{4200 \cdot 80 + 2,3 \cdot 10^6} = \frac{1,303 \cdot 10^{17}}{2,636 \cdot 10^6} \approx$ $\approx 4,94 \cdot 10^{10}\ \text{кг} = 49,4\ \text{млн т}$.</p>
                             <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-4 text-emerald-900 font-black">
                                 Відповідь: $m \approx 4,94 \cdot 10^{10}\ \text{кг}$ ($4,94 \cdot 10^7\ \text{т}$).
                             </div>
@@ -830,14 +845,14 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-7 space-y-3">
+                        <div class="lg:col-span-7 space-y-3 min-w-0">
                             <p class="text-sky-700 font-black">Розв’язання:</p>
                             <p>Потужність нагрівника чайника $P$ є сталою, тому одержана водою кількість теплоти прямо пропорційна часу нагрівання ($Q = P \cdot \tau$):</p>
                             <p>1) Нагрівання води до кипіння: $Q_1 = c m (t_2 - t_1) = P \cdot \tau_1$.</p>
                             <p>2) Повне википання води: $Q_2 = L m = P \cdot \tau_2$.</p>
                             <p>3) Поділимо друге рівняння на перше (маса $m$ та потужність $P$ скорочуються):</p>
                             <p class="pl-4">$\frac{\tau_2}{\tau_1} = \frac{L m}{c m (t_2 - t_1)} = \frac{L}{c(t_2 - t_1)}$</p>
-                            <p class="pl-4">$\tau_2 = \tau_1 \cdot \frac{L}{c(t_2 - t_1)} = 10\ \text{хв} \cdot \frac{2\,300\,000}{4200 \cdot (100 - 20)} = 10 \cdot \frac{2\,300\,000}{336\,000} \approx 68,5\ \text{хв}$ ($\approx 1\ \text{год}\ 8,5\ \text{хв}$).</p>
+                            <p class="pl-4">$\tau_2 = \tau_1 \cdot \frac{L}{c(t_2 - t_1)} =$ $= 10\ \text{хв} \cdot \frac{2\,300\,000}{4200 \cdot (100 - 20)} =$ $= 10 \cdot \frac{2\,300\,000}{336\,000} \approx 68,5\ \text{хв}$ ($\approx 1\ \text{год}\ 8,5\ \text{хв}$).</p>
                             <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-4 text-emerald-900 font-black">
                                 Відповідь: $\tau_2 \approx 68,5\ \text{хв}$ ($\approx 1\ \text{год}\ 8,5\ \text{хв}$).
                             </div>
